@@ -7,13 +7,15 @@ class KVStoreWithLogin(KVStore):
         pass
 
     def isAuthorized(self):
-
         pass
 
     def get(self, key):
 
         if not self.isAuthorized():
             raise Exception("Unauthorized")
+
+
+
         pass
 
     def put(self, key, value):
