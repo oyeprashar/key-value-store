@@ -9,7 +9,3 @@ class AuthenticationService(ABC):
     @abstractmethod
     def register(self, credentials):
         pass
-
-    @abstractmethod
-    def isUserLoggedIn(self, credentials):
-        pass
