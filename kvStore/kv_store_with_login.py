@@ -1,25 +1,39 @@
-from kv_store import KVStore
+
+from kvStore.kv_store import KVStore
 
 
 class KVStoreWithLogin(KVStore):
 
-    def login(self):
-        pass
+    def __init__(self, authenticationService, encryptionService):
+        self.authenticationService = authenticationService
+        self.encryptionService = encryptionService
+        self.store = {}
 
-    def isAuthorized(self):
-        pass
+    def get(self, credentials, key):
 
-    def get(self, key):
+        if not self.authenticationService.login(credentials):
+            raise Exception("Unauthorized request")
 
-        if not self.isAuthorized():
-            raise Exception("Unauthorized")
+        if self.store.get(credentials.userID) is None:
+            return None
 
+        userStore = self.store[credentials.userID]
+        encryptedValue = userStore.get(key)
 
+        if encryptedValue is None:
+            return None
 
-        pass
+        return self.encryptionService.decrypt(credentials.password, encryptedValue)
 
-    def put(self, key, value):
+    def put(self, credentials, key, value):
 
-        if not self.isAuthorized():
-            raise Exception("Unauthorized")
-        pass
+        if not self.authenticationService.login(credentials):
+            raise Exception("Unauthorized request")
+
+        if credentials.userID not in self.store:
+            self.store[credentials.userID] = {}
+
+        userStore = self.store[credentials.userID]
+        userStore[key] = self.encryptionService.encrypt(credentials.password, value)
+        return True
+

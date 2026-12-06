@@ -3,13 +3,13 @@ from abc import ABC, abstractmethod
 class AuthenticationService(ABC):
 
     @abstractmethod
-    def login(self):
+    def login(self, credentials):
         pass
 
     @abstractmethod
-    def register(self):
+    def register(self, credentials):
         pass
 
     @abstractmethod
-    def isUserLoggedIn(self):
+    def isUserLoggedIn(self, credentials):
         pass

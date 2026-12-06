@@ -3,9 +3,9 @@ from abc import ABC, abstractmethod
 class KVStore(ABC):
 
     @abstractmethod
-    def put(self, key, value):
+    def put(self, sessionToken, key, value):
         pass
 
     @abstractmethod
-    def get(self, key):
+    def get(self, sessionToken, key):
         pass
